@@ -466,6 +466,15 @@ for (const rel of ['src/i18n.ts', 'index.html']) {
   const m = read(rel).match(QUADIENT_INVENTED)
   check(`${rel}: no Quadient duties Joe never described${m ? ` (found "${m[0]}")` : ''}`, !m)
 }
+// Joe started at Quadient on May 4, 2026 (Joe, 2026-12-01). Every surface said
+// May 2025. tests/career-claims.test.ts pins the two timelines; these are the
+// surfaces outside them.
+for (const rel of ['public/llms.txt', 'chatbot-prompt.txt', 'index.html']) {
+  const text = read(rel)
+  check(`${rel}: Quadient start date is May 2026`, /Quadient[^\n]{0,60}?May 2026/.test(text))
+  const m = text.match(/Quadient[^\n]{0,60}?\b2025\b/)
+  check(`${rel}: no 2025 start date for Quadient${m ? ` (found "${m[0]}")` : ''}`, !m)
+}
 for (const rel of ['src/i18n.ts', 'src/about-i18n.ts', 'public/llms.txt', 'chatbot-prompt.txt']) {
   const text = read(rel)
   check(`${rel}: the Quadient role uses the duties from Quadient's posting`,
