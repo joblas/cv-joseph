@@ -415,11 +415,11 @@ const _translationsEn = {
       company: 'Quadient',
       location: 'San Diego North County, CA',
       role: 'Field Service Technician',
-      period: 'May 2025 - Present · Field Service',
+      period: 'May 2026 - Present · Field Service',
       desc: [
-        'Install, maintain, and repair mailing and shipping systems, including postage meters and folder inserters, at customer sites across a North County territory.',
-        'Diagnose electro-mechanical and software faults on site and document each service call and resolution.',
-        "Act as the customer's technical point of contact from installation through ongoing service.",
+        'Install, service, and upgrade equipment on site at customer locations.',
+        'Diagnose and troubleshoot technical issues, and document them for escalation.',
+        'Train customers on product operation and maintenance; perform routine maintenance and manage replacement parts stock.',
       ],
     },
     itAutomation: {

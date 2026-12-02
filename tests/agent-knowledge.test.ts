@@ -338,6 +338,14 @@ for (const c of consumers) {
 // record (repo, live site, store lookups, production config). The work list's
 // own "Do not say or imply" notes quote some of them on purpose, so exactly
 // those notes (work.avoidNote) are removed before scanning composed text.
+// Joe's Quadient job (2026-12-01). He is a Field Service Technician at
+// Quadient. The site, the bot and llms.txt said he repairs mailing and
+// shipping systems, postage meters and folder inserters across a North County
+// territory. Joe said that was made up. Quadient's own posting for the role
+// (quadient.com/en-us/careers/jobs/field-service-technician-1-744000162324499)
+// supplies the duty wording used here. Joe hasn't said which equipment he
+// works on, so no surface names an equipment type.
+const QUADIENT_INVENTED = /postage|folder[- ]?inserters?|mailing (?:and|&|\/) ?(?:shipping|postage)|north county territory/i
 const BANNED: [RegExp, string][] = [
   [/twilio/i, 'Twilio (the Turnover Agent messages cleaners Telegram-first; no Twilio on the runtime path)'],
   [/\b33 (?:outbound )?(?:sms|texts)\b|outbound sms to cleaners|plain sms (?:for|to|through)|cleaners get (?:ordinary |plain )?text messages/i, 'the 33-SMS figure / plain SMS to cleaners'],
@@ -386,6 +394,7 @@ const BANNED: [RegExp, string][] = [
   [/azure[^.\n'"(]{0,10}\(59 ?h|\b59 hrs each\b/i, 'a 59-hour Azure bootcamp (it was 50 hours)'],
   [/certifications? earned in 2024|\b12 professional certifications\b/i, 'certificates all from 2024-2025 (they date from 2019 to 2024)'],
   [/certifications in [^.'"\n]*platform engineering/i, 'certifications in platform engineering (none on record)'],
+  [QUADIENT_INVENTED, 'Quadient duties Joe never described (mailing and shipping systems, postage meters, folder inserters)'],
 ]
 // Each certificate on the about and home pages must match Joe's record of it,
 // year included. The records were checked against the certificate images on
@@ -449,6 +458,28 @@ for (const { label, text } of scanned) {
     const m = text.match(re)
     check(`${label}: no ${what}${m ? ` (found "${m[0]}")` : ''}`, !m)
   }
+}
+// The homepage (src/i18n.ts) and index.html sit outside the pass above, so the
+// Quadient duties are checked there as well. Each surface that describes the
+// role must describe it the way Quadient's posting does.
+for (const rel of ['src/i18n.ts', 'index.html']) {
+  const m = read(rel).match(QUADIENT_INVENTED)
+  check(`${rel}: no Quadient duties Joe never described${m ? ` (found "${m[0]}")` : ''}`, !m)
+}
+// Joe started at Quadient on May 4, 2026 (Joe, 2026-12-01). Every surface said
+// May 2025. tests/career-claims.test.ts pins the two timelines; these are the
+// surfaces outside them.
+for (const rel of ['public/llms.txt', 'chatbot-prompt.txt', 'index.html']) {
+  const text = read(rel)
+  check(`${rel}: Quadient start date is May 2026`, /Quadient[^\n]{0,60}?May 2026/.test(text))
+  const m = text.match(/Quadient[^\n]{0,60}?\b2025\b/)
+  check(`${rel}: no 2025 start date for Quadient${m ? ` (found "${m[0]}")` : ''}`, !m)
+}
+for (const rel of ['src/i18n.ts', 'src/about-i18n.ts', 'public/llms.txt', 'chatbot-prompt.txt']) {
+  const text = read(rel)
+  check(`${rel}: the Quadient role uses the duties from Quadient's posting`,
+    /Quadient[\s\S]{0,400}?install, service, and upgrade equipment/i.test(text))
+  check(`${rel}: the Quadient role names no equipment type Joe hasn't confirmed`, !/smart locker/i.test(text))
 }
 // --- (iii-b) Joe's 2026-10-02 decisions on contact and AV wording ---
 // Joe's own answers (2026-10-02): no phone number anywhere the bot speaks from

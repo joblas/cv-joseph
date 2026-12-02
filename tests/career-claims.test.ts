@@ -511,7 +511,8 @@ test("every career timeline carries the same entries", () => {
   // to "2017 - 2018" (while "2016 - 2018" survived in prose), still passed.
   const PAIRS: [keyof typeof translations.experience, string, string][] = [
     ["jts", "Joe's Tech Solutions LLC", "2025-Present"],
-    ["quadient", "Quadient", "May 2025-Present"],
+    // Joe started at Quadient on May 4, 2026 (Joe, 2026-12-01). Every surface said May 2025.
+    ["quadient", "Quadient", "May 2026-Present"],
     ["itAutomation", "Independent & Contract Work", "2019-2025"],
     ["pronto", "Pronto.ai", "2018-2019"],
     ["uberAtg", "Uber ATG (Otto)", "2016-2018"],

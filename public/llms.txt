@@ -92,10 +92,10 @@ AI operations system Joe runs for his own business, with models pinned per job o
 - Published the JTS Prompt Library: 33 prompts across ops, sales, content, coding, and research (free PDF at joestechsolutions.com/prompt-library)
 - Built The Skate Workshop: React Native app for a skate coach of Olympians (push notifications; TestFlight beta only, development paused)
 
-### Quadient (May 2025 - Present) — Field Service Technician
-- Install, maintain, and repair mailing and shipping systems, including postage meters and folder inserters, at customer sites across a North County territory
-- Diagnose electro-mechanical and software faults on site and document each service call and resolution
-- Act as the customer's technical point of contact from installation through ongoing service
+### Quadient (May 2026 - Present) — Field Service Technician
+- Install, service, and upgrade equipment on site at customer locations
+- Diagnose and troubleshoot technical issues, and document them for escalation
+- Train customers on product operation and maintenance; perform routine maintenance and manage replacement parts stock
 
 ### Independent & Contract Work (2019-2025) — IT, Automation & Cloud
 - IT, Linux, cloud, automation, and full-stack product work, including APIs, databases, and deployment tooling
