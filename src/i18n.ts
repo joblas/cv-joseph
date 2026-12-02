@@ -417,9 +417,9 @@ const _translationsEn = {
       role: 'Field Service Technician',
       period: 'May 2025 - Present · Field Service',
       desc: [
-        'Install, maintain, and repair mailing and shipping systems, including postage meters and folder inserters, at customer sites across a North County territory.',
-        'Diagnose electro-mechanical and software faults on site and document each service call and resolution.',
-        "Act as the customer's technical point of contact from installation through ongoing service.",
+        'Install, service, and upgrade smart locker equipment at customer sites.',
+        'Diagnose and troubleshoot technical issues on site, and document issues for escalation.',
+        'Train customers on equipment operation and maintenance; handle routine maintenance and replacement parts.',
       ],
     },
     itAutomation: {
