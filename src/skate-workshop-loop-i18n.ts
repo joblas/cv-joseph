@@ -30,10 +30,6 @@ const _en = {
         text: 'OpenClaw → Hermes Migration | Case Study',
         href: '/hermes',
       },
-      chatbot: {
-        text: 'The Self-Healing Chatbot | Case Study',
-        href: '/self-healing-chatbot',
-      },
     },
     sections: {
       intro: {
@@ -142,7 +138,7 @@ const _en = {
       },
       related: {
         heading: 'Related Systems',
-        body: 'The method behind this loop didn\'t start here. The Hermes case study covers the agent runtime it grew out of; the Self-Healing Chatbot applies the same closed-loop philosophy to LLMOps.',
+        body: 'The method behind this loop didn\'t start here. The Hermes case study covers the agent runtime it grew out of.',
       },
       cta: {
         heading: 'Ask',

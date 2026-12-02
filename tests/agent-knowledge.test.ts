@@ -22,7 +22,9 @@
 //
 // Loads the cf:prep copies (functions/api-src/), which are what ships to
 // Workers; `npm run test:agent-knowledge` runs cf:prep first.
-import { readFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { existsSync, readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 
 for (const k of ['LANGFUSE_PUBLIC_KEY', 'LANGFUSE_SECRET_KEY', 'LANGFUSE_BASEURL', 'LANGFUSE_HOST']) delete process.env[k]
 process.env.SUPABASE_URL = 'https://stub-cj.supabase.co'
@@ -251,13 +253,13 @@ for (const id of PERSONAS) {
   for (const x of EXCLUDED) check(`${id} work list never lists ${x}`, !blocks.toLowerCase().includes(x.toLowerCase()))
 }
 // ...nor in the copy this change edits (prompts, llms.txt, the articles and
-// their registry). Two names stay, by decision: the Self-Healing Chatbot
-// article's related links and registry entry (its fate is Joe's call) and the
-// "Cloud Infrastructure" card (out of scope, Joe's call).
+// their registry). One name stays, by decision: the "Cloud Infrastructure" card
+// (out of scope, Joe's call). The Self-Healing Chatbot article was retired on
+// 2026-12-01, so its name is now checked here too.
 const COPY_FILES = ['chatbot-prompt.txt', 'jts-prompt.txt', 'public/llms.txt', 'api/_shared/personas.js', 'api/voice-token.js',
   'src/turnover-agent-i18n.ts', 'src/salon-beta-loop-i18n.ts', 'src/cbarrgs-agent-i18n.ts', 'src/skate-workshop-loop-i18n.ts',
   'src/openclaw-i18n.ts', 'src/career-ops-i18n.ts', 'src/about-i18n.ts', 'src/articles/registry.ts']
-const KEPT_BY_DECISION = ['Self-Healing Chatbot', 'Cloud Infrastructure']
+const KEPT_BY_DECISION = ['Cloud Infrastructure']
 for (const rel of COPY_FILES) {
   const text = read(rel).toLowerCase()
   for (const x of [...EXCLUDED.filter((n) => !KEPT_BY_DECISION.includes(n)), 'hermes-forge', 'ai-platform-bootloader']) {
@@ -431,7 +433,10 @@ let decidedSummary = ''
 {
   const { articleRegistry }: any = await import('../src/articles/registry.ts')
   const ragSources: string[] = articleRegistry.filter((a: any) => a.ragReady && a.i18nFile).map((a: any) => a.i18nFile)
-  check(`the registry still marks the article sources ragReady (got ${ragSources.length}; none would pass every ban vacuously)`, ragSources.length >= 7)
+  // Six case studies are ragReady since the Self-Healing Chatbot article was
+  // retired on 2026-12-01; the floor guards against an emptied list passing
+  // every ban below vacuously.
+  check(`the registry still marks the article sources ragReady (got ${ragSources.length}; none would pass every ban vacuously)`, ragSources.length >= 6)
   const BOT_FILES = ['chatbot-prompt.txt', 'jts-prompt.txt', 'api/voice-token.js', 'api/_shared/personas.js', 'api/_shared/work.js',
     'public/llms.txt', ...ragSources]
   const SITE_FILES = ['src/i18n.ts', 'src/about-i18n.ts', 'index.html']
@@ -576,9 +581,14 @@ for (const { label, text } of [...scanned, { label: 'src/articles/registry.ts', 
     check(`${label}: no money, price or pro-bono detail${m ? ` (found "${m[0]}")` : ''}`, !m)
   }
 }
-// The Self-Healing Chatbot article is an EXCLUDE item (santifer's history and
-// numbers in Joe's first person). Its fate (ragReady, production rows) is
-// Joe's call, but no prompt and no llms.txt entry may point at it.
+// The Self-Healing Chatbot article was an EXCLUDE item: the cv-santiago template
+// author's build history and numbers told in Joe's first person, with an eval
+// table saying Joe studied at IE Business School and a code sample reading "You
+// are Joseph, an AI PM". Joe has no degree, and his resume says so. Retired
+// 2026-12-01 on Joe's word ("FIX SITE"): the page, its assets, its RAG badge
+// routes and every link to it are gone, and its URLs 301 to /hermes like the
+// other removed template articles. No prompt, llms.txt entry or composed
+// consumer may name it.
 for (const { label, text } of [
   { label: 'chatbot-prompt.txt', text: read('chatbot-prompt.txt') },
   { label: 'jts-prompt.txt', text: read('jts-prompt.txt') },
@@ -586,6 +596,38 @@ for (const { label, text } of [
   ...consumers.map((c) => ({ label: `${c.id} ${c.mode} (composed)`, text: c.text })),
 ]) {
   check(`${label}: never lists the Self-Healing Chatbot`, !/self-healing chatbot/i.test(text))
+}
+{
+  const RETIRED = 'self-healing-chatbot'
+  const ids = [...read('src/articles/registry.ts').matchAll(/^\s+id: '([^']+)'/gm)].map((m) => m[1])
+  check(`the article registry no longer carries ${RETIRED} (ids: ${ids.join(', ')})`, ids.length > 0 && !ids.includes(RETIRED))
+  for (const rel of ['src/SelfHealingChatbot.tsx', 'src/chatbot-i18n.ts', 'public/chatbot']) {
+    check(`${rel} is deleted with the retired article`, !existsSync(new URL(`../${rel}`, import.meta.url)))
+  }
+  const vercel = JSON.parse(read('vercel.json'))
+  for (const source of [`/${RETIRED}`, '/chatbot-que-se-cura-solo']) {
+    const rule = (vercel.redirects ?? []).find((r: any) => r.source === source)
+    check(`${source} redirects permanently to /hermes`, rule?.destination === '/hermes' && rule?.permanent === true)
+  }
+  check(`no rewrite still serves /${RETIRED}`, !(vercel.rewrites ?? []).some((r: any) => String(r.source).includes(RETIRED)))
+  // Every tracked file that ships or builds the site. The one allowed mention
+  // of the slug is the eval that asserts its badge is gone.
+  const tracked = execFileSync('git', ['ls-files', '-z'], { cwd: fileURLToPath(new URL('..', import.meta.url)), encoding: 'utf8' })
+    .split('\0').filter(Boolean)
+  const shipped = tracked.filter((f) => /^(src|public|api|functions|scripts|evals)\/|^(index\.html|chatbot-prompt\.txt|jts-prompt\.txt)$/.test(f)
+    && /\.(tsx?|m?js|json|txt|html|xml|md|svg)$/.test(f))
+  const SLUG_ALLOWED = new Set(['evals/datasets/source-badges.json'])
+  const RETIRED_TEXT = [/self-healing-chatbot/i, /SelfHealingChatbot/, /chatbot-i18n/, /self-healing chatbot/i, /IE Business School/i, /You are Joseph, an AI PM/i]
+  const hits = shipped.flatMap((rel) => {
+    const text = read(rel)
+    return RETIRED_TEXT.filter((re) => re.test(text) && !(SLUG_ALLOWED.has(rel) && re === RETIRED_TEXT[0])).map((re) => `${rel} (${re.source})`)
+  })
+  check(`no shipped file routes, links or quotes the retired article${hits.length ? `: ${hits.join(', ')}` : ''}`,
+    shipped.includes('src/articles/registry.ts') && shipped.includes('api/_shared/rag.js') && hits.length === 0)
+  const badge = JSON.parse(read('evals/datasets/source-badges.json')).tests.find((t: any) => t.id === 'badge-chatbot-self')
+  check('the "How does this chatbot work?" eval asserts the retired badge never comes back',
+    !!badge?.assertions?.some((a: any) => a.type === 'source_not_includes' && a.value === RETIRED)
+    && !badge.assertions.some((a: any) => a.type === 'source_includes' && a.value === RETIRED))
 }
 // A section ABOUT Cbarrgs never calls it Next.js, even split across lines (the
 // one-line BANNED pattern cannot see "Stack: Next.js" on the next line). The

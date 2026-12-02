@@ -66,12 +66,10 @@ const PROOF_POINTS: ProofPoint[] = [
     terms: ['multi-agent', 'RAG', 'prompt engineering'],
   },
 
-  // -- Self-Healing Chatbot (chatbot-i18n.ts): deliberately NOT required. --
-  // That article tells the cv-santiago template author's build history and
-  // numbers (71 evals, $0.005 per conversation, Langfuse tracing) in Joe's first
-  // person; on this site the eval workflow is manual-only and Langfuse is not
-  // configured in production. The 2026-10-02 knowledge audit marked it EXCLUDE,
-  // so llms.txt no longer carries it, and this check must not force it back.
+  // -- The retired template article (removed 2026-12-01): never required. --
+  // It told the cv-santiago template author's build history and numbers in
+  // Joe's first person. The 2026-10-02 knowledge audit marked it EXCLUDE and it
+  // is now gone from the site, so this check must not ask for it back.
 
   // -- Articles published (registry.ts) --
   {
