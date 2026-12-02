@@ -629,6 +629,42 @@ for (const { label, text } of [
     !!badge?.assertions?.some((a: any) => a.type === 'source_not_includes' && a.value === RETIRED)
     && !badge.assertions.some((a: any) => a.type === 'source_includes' && a.value === RETIRED))
 }
+// Person structured data may name only Joe's own profiles and credentials.
+// The template's static /about JSON-LD survived the 2026-04 fork. The rename
+// turned santifer's handles into "joblas" ones nobody had checked, and it kept
+// his numeric IDs. Search engines were told Joe is the same person as the
+// template author's Wikidata, ORCID and Stack Overflow entries, and that ten of
+// the author's certificates were Joe's. Add a profile or credential below only
+// with Joe's confirmation or a public record in his name.
+{
+  const JOE_PROFILES = new Set([
+    'https://www.linkedin.com/in/joseph-blas', // the LinkedIn on Joe's resume
+    'https://linkedin.com/in/joseph-blas',
+    'https://github.com/joblas', // Joe's GitHub account, owner of this repo
+    'https://joestechsolutions.com', // Joe's business site
+  ])
+  const JOE_CREDENTIALS = new Set<string>() // the structured data lists none yet
+  for (const rel of ['scripts/prerender.tsx', 'src/AboutPage.tsx', 'src/articles/json-ld.ts', 'index.html']) {
+    const text = read(rel)
+    const lists = [...text.matchAll(/["']?sameAs["']?\s*:\s*\[([\s\S]*?)\]/g)]
+      .map((m) => [...m[1].matchAll(/["'](https?:\/\/[^"']+)["']/g)].map((u) => u[1]))
+    const strangers = lists.flat().filter((u) => !JOE_PROFILES.has(u))
+    check(`${rel}: every Person sameAs is a profile Joe has confirmed${strangers.length ? ` (unconfirmed: ${strangers.join(', ')})` : ''}`,
+      lists.length > 0 && lists.every((l) => l.length > 0) && strangers.length === 0)
+    const creds = [...text.matchAll(/EducationalOccupationalCredential["']?\s*,\s*["']?name["']?\s*:\s*["']([^"']+)["']/g)].map((m) => m[1])
+    const unconfirmed = creds.filter((c) => !JOE_CREDENTIALS.has(c))
+    check(`${rel}: the structured data lists no credential Joe hasn't confirmed${unconfirmed.length ? ` (${unconfirmed.join('; ')})` : ''}`,
+      unconfirmed.length === 0)
+  }
+  // The template author's own profile and certificate IDs, in any file that ships.
+  const AUTHOR_IDS = /Q138710224|0009-0006-2192-7210|stackoverflow\.com\/users\/32541743|santifer iRepair|credly\.com\/badges\/d27b8174|verify\.skilljar\.com\/c\/(?:4pxam3irsioq|eijx7hwc2x89|eiovmq5qaeyd|s4bu5znz53vm|d6rhfox7ktq6|x3bzuoz99rq5|gwg7ak9qgf7r|id2e4zgqtasv|u3r8kgn5wdit)/
+  const shipped = execFileSync('git', ['ls-files', '-z'], { cwd: fileURLToPath(new URL('..', import.meta.url)), encoding: 'utf8' })
+    .split('\0').filter((f: string) => /^(src|public|api|functions|scripts|evals)\/|^(index\.html|chatbot-prompt\.txt|jts-prompt\.txt)$/.test(f)
+      && /\.(tsx?|m?js|json|txt|html|xml|md|svg)$/.test(f))
+  const authorHits = shipped.filter((rel: string) => AUTHOR_IDS.test(read(rel)))
+  check(`no shipped file links the template author's profiles or certificates${authorHits.length ? `: ${authorHits.join(', ')}` : ''}`,
+    shipped.includes('scripts/prerender.tsx') && authorHits.length === 0)
+}
 // A section ABOUT Cbarrgs never calls it Next.js, even split across lines (the
 // one-line BANNED pattern cannot see "Stack: Next.js" on the next line). The
 // prompt files are markdown with the same headings.
