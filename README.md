@@ -24,8 +24,7 @@ A production-grade interactive portfolio that **demonstrates the skills it descr
 - **LLMOps Dashboard** — Private `/ops` with 8 tabs: Overview, Conversations, Costs, RAG, Security, Evals, Voice, System. Real data from Langfuse + Supabase
 - **Closed Loop** — Trace → online scoring → quality < 0.7 → auto-generate test → added to the eval suite
 - **Voice Mode** — Gemini Live API (OpenAI Realtime as the legacy alternative), audio-to-audio, shared RAG pipeline, ~$0.25/session
-- **8 Published Articles** — case studies with JSON-LD, prerendered HTML, cross-linked RAG, and interactive architecture diagrams
-- **Interactive Architecture Diagram** — GSAP-animated SVG with narrated audio, pan/zoom, dark mode sync. [Explore it →](https://cloudyjoe.com/self-healing-chatbot#architecture)
+- **6 Published Articles** — case studies with JSON-LD, prerendered HTML, and cross-linked RAG
 - **GEO-ready** — `llms.txt`, structured data (JSON-LD), AI crawler-friendly robots.txt
 
 ---
@@ -46,9 +45,6 @@ A production-grade interactive portfolio that **demonstrates the skills it descr
 ---
 
 ## Chatbot Architecture
-
-[![Interactive Architecture Diagram](public/chatbot/diagram-thumbnail.webp)](https://cloudyjoe.com/self-healing-chatbot#architecture)
-> **[Explore the interactive diagram →](https://cloudyjoe.com/self-healing-chatbot#architecture)** 10 phases · narrated audio · zoom + pan
 
 ```
 User message → FloatingChat.tsx → api/chat.js (Cloudflare Pages Functions; Vercel Edge-compatible)
@@ -274,7 +270,6 @@ chatbot-prompt.txt           # System prompt (fallback, prod uses Langfuse)
 | Article | Slug | Type |
 |---------|------|------|
 | OpenClaw → Hermes Migration | `/hermes` | case-study |
-| Self-Healing Chatbot | `/self-healing-chatbot` | case-study |
 | Career-Ops | `/career-ops-system` | case-study |
 | The Turnover Agent | `/turnover-agent` | case-study |
 | The Salon Beta Loop | `/salon-beta-loop` | case-study |

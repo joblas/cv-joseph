@@ -1312,7 +1312,7 @@ function formatHighlight(text: string, highlight: string) {
 // ---------------------------------------------------------------------------
 
 interface ArchitectureDiagramProps {
-  /** Path to the HTML file in public/ (e.g. '/chatbot/architecture-diagram.html') */
+  /** Path to the HTML file in public/ */
   src: string
   /** Static thumbnail image */
   thumbnail: string

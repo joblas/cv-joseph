@@ -621,22 +621,16 @@ test("copy accuracy: no overstated loop stat, uptime claim, or retired stack in 
   //     Realtime.
   //
   // Scope differs from readAll() on purpose: evals/ is included, because the
-  // quality dataset carried the "shipped fix" line as a model answer to imitate,
-  // and public/chatbot/ holds the diagram pages. Tracked files only.
-  // The last two entries are scoped to the diagram pages: elsewhere "Haiku
-  // reranking" and "OpenAI Realtime" appear as dated history (the chatbot build
-  // timeline's March entries) and in the ops price table, which are separate
-  // questions from what the diagram says runs now.
-  const DIAGRAMS = "/public/chatbot/";
+  // quality dataset carried the "shipped fix" line as a model answer to imitate.
+  // Tracked files only. The diagram pages (public/chatbot/) and their two
+  // diagram-only checks went with the retired template article on 2026-12-01.
   const BANNED: [RegExp, string, string?][] = [
     [/shipped fix,? (?:in )?(?:a )?median/i, "the 13.8-minute median is report to MERGED fix"],
     [/zero outages/i, "the site moved from Vercel in September 2026 and had a recorded /api outage"],
     [/re-?ranked (?:by|with) Haiku|reordenan con Haiku/i, "the reranker is Voyage rerank-2.5"],
-    [/Haiku re-?rank/i, "the reranker is Voyage rerank-2.5", DIAGRAMS],
-    [/OpenAI Realtime/i, "voice runs on Gemini Live", DIAGRAMS],
   ];
   const t = tracked();
-  const dirs = ["src", "evals", join("public", "chatbot")];
+  const dirs = ["src", "evals"];
   const files = dirs.flatMap((d) => walk(join(ROOT, d))).filter((f) => t.size === 0 || t.has(f));
   assert.ok(files.length > 0, "no files scanned: the guard would pass vacuously");
   const offenders: string[] = [];

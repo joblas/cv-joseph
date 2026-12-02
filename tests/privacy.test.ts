@@ -51,7 +51,6 @@ test("no false analytics or 'no emails collected' claims, in either language", (
 
 test("the privacy contact is an address that receives mail (cloudyjoe.com has no MX)", () => {
   assert.ok(!source.includes("hola@cloudyjoe.com"));
-  assert.ok(!read("src/SelfHealingChatbot.tsx").includes("hola@cloudyjoe.com"));
   assert.ok(html.includes("mailto:blasj408@gmail.com"));
 });
 

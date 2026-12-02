@@ -115,8 +115,13 @@
       "permanent": true
     },
     {
+      "source": "/self-healing-chatbot",
+      "destination": "/hermes",
+      "permanent": true
+    },
+    {
       "source": "/chatbot-que-se-cura-solo",
-      "destination": "/self-healing-chatbot",
+      "destination": "/hermes",
       "permanent": true
     },
     {
@@ -166,10 +171,6 @@
     {
       "source": "/programmatic-seo",
       "destination": "/hermes/index.html"
-    },
-    {
-      "source": "/self-healing-chatbot",
-      "destination": "/self-healing-chatbot/index.html"
     },
     {
       "source": "/turnover-agent",

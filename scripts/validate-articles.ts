@@ -26,7 +26,6 @@ const FIX_MODE = process.argv.includes('--fix')
 
 /** Map article id → source file (relative to root) */
 const SOURCE_MAP: Record<string, string> = {
-  'self-healing-chatbot': 'src/SelfHealingChatbot.tsx',
   'career-ops': 'src/CareerOps.tsx',
   'hermes': 'src/OpenClaw.tsx',
 }

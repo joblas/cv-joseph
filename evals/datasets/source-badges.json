@@ -45,15 +45,12 @@
     },
     {
       "id": "badge-chatbot-self",
-      "description": "Question about this chatbot should include self-healing-chatbot badge",
+      "description": "Question about this chatbot must not badge the retired template article (removed 2026-12-01; its URL redirects to /hermes)",
       "input": "How does this chatbot work?",
       "lang": "en",
       "assertions": [
         {
-          "type": "rag_used"
-        },
-        {
-          "type": "source_includes",
+          "type": "source_not_includes",
           "value": "self-healing-chatbot"
         }
       ]

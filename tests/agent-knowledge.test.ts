@@ -433,7 +433,10 @@ let decidedSummary = ''
 {
   const { articleRegistry }: any = await import('../src/articles/registry.ts')
   const ragSources: string[] = articleRegistry.filter((a: any) => a.ragReady && a.i18nFile).map((a: any) => a.i18nFile)
-  check(`the registry still marks the article sources ragReady (got ${ragSources.length}; none would pass every ban vacuously)`, ragSources.length >= 7)
+  // Six case studies are ragReady since the Self-Healing Chatbot article was
+  // retired on 2026-12-01; the floor guards against an emptied list passing
+  // every ban below vacuously.
+  check(`the registry still marks the article sources ragReady (got ${ragSources.length}; none would pass every ban vacuously)`, ragSources.length >= 6)
   const BOT_FILES = ['chatbot-prompt.txt', 'jts-prompt.txt', 'api/voice-token.js', 'api/_shared/personas.js', 'api/_shared/work.js',
     'public/llms.txt', ...ragSources]
   const SITE_FILES = ['src/i18n.ts', 'src/about-i18n.ts', 'index.html']

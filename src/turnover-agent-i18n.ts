@@ -30,10 +30,6 @@ const _en = {
         text: 'OpenClaw → Hermes Migration | Case Study',
         href: '/hermes',
       },
-      chatbot: {
-        text: 'The Self-Healing Chatbot | Case Study',
-        href: '/self-healing-chatbot',
-      },
     },
     sections: {
       intro: {

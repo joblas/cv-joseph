@@ -155,7 +155,7 @@ const jtsRows = () => Array.from({ length: 10 }, (_, i) => ({
 }))
 const cjRows = () => Array.from({ length: 10 }, (_, i) => ({
   id: i, content: `${CJ_MARKER} Part ${i}.`, similarity: 0.9 - i * 0.01,
-  metadata: { article_id: ['hermes', 'self-healing-chatbot', 'turnover-agent'][i % 3], section_id: `s${i}`, section_anchor: '', page_path: '/hermes', article_slug: 'hermes' },
+  metadata: { article_id: ['hermes', 'salon-beta-loop', 'turnover-agent'][i % 3], section_id: `s${i}`, section_anchor: '', page_path: '/hermes', article_slug: 'hermes' },
 }))
 
 export async function fakeFetch(url: any, init: any = {}): Promise<Response> {
