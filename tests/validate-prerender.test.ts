@@ -4,6 +4,7 @@ import { spawnSync } from "node:child_process";
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { articleRegistry } from "../src/articles/registry.ts";
 
 // scripts/validate-prerender.ts is the build's last gate: only ERRORS fail it.
 // Two of its checks could not fail anything:
@@ -91,9 +92,14 @@ test("a broken internal link and a missing og:image file are errors, and /privac
 
   const privacy = sections.get("privacy") ?? [];
   assert.ok(privacy.includes("ERR  Prerendered HTML not found: dist/privacy/index.html"), privacy.join("\n"));
+  // The expected count comes from the registry, so retiring or adding an
+  // article can't break this check. What it guards is the "+ 1": /privacy has
+  // to be counted as a page.
+  const articles = articleRegistry.filter((a) => a.type !== "bridge").length;
+  assert.ok(articles > 0, "the registry should list at least one article page");
   assert.ok(
-    (sections.get("__all__") ?? []).some((l) => /^Pages: 8 \|/.test(l)),
-    "the page count should include /privacy (7 articles + 1)",
+    (sections.get("__all__") ?? []).some((l) => l.startsWith(`Pages: ${articles + 1} |`)),
+    `the page count should include /privacy (${articles} articles + 1)`,
   );
   assert.notEqual(status, 0, "validation must fail");
 });
