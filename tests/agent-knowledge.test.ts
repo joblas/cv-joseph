@@ -377,7 +377,45 @@ const BANNED: [RegExp, string][] = [
   [/no discovery calls/i, '"no discovery calls" (JTS offers a booking link)'],
   [/\bfaires?\b[^.\n]{0,40}\bacross the (?:us|u\.s\.|united states|country)\b/i, 'RenFaireGuide as US-only (about 650 of its 700+ faires are in the US, the rest abroad)'],
   [/\bopenclaw\s+(?:was|is)\s+(?:his|my|joe'?s|joseph'?s)\b|\b(?:his|my|joe'?s|joseph'?s)\s+(?:own\s+)?openclaw\s+(?:system|platform|framework|runtime)\b/i, 'OpenClaw as Joe\'s own system (it is the open-source runtime his setup ran on)'],
+  // Credentials (2026-12-01). The 2026-04 fork listed a University of Michigan
+  // course Joe never took (he confirmed it isn't his), credited Cloud Academy
+  // for The Cloud Bootcamp's bootcamps, gave the 50-hour Azure bootcamp 59
+  // hours, and dated every certificate 2024-2025. They run from 2019 to 2024.
+  [/programming for everybody|university of michigan|\bumich\b/i, 'a University of Michigan course (Joe took none)'],
+  [/cloud academy/i, "Cloud Academy as an issuer (the bootcamps are The Cloud Bootcamp's)"],
+  [/azure[^.\n'"(]{0,10}\(59 ?h|\b59 hrs each\b/i, 'a 59-hour Azure bootcamp (it was 50 hours)'],
+  [/certifications? earned in 2024|\b12 professional certifications\b/i, 'certificates all from 2024-2025 (they date from 2019 to 2024)'],
+  [/certifications in [^.'"\n]*platform engineering/i, 'certifications in platform engineering (none on record)'],
 ]
+// Each certificate on the about and home pages must match Joe's record of it,
+// year included. The records were checked against the certificate images on
+// 2026-11-03/04. A certificate goes on the site only once it is on record here.
+{
+  const CERT_RECORDS: [RegExp, string][] = [
+    [/^AWS Cloud Solutions Architect Professional Certificate\b/, '2023'],
+    [/^Google IT Support Professional Certificate\b/, '2022'],
+    [/^Google Cybersecurity Professional Certificate\b/, '2023'],
+    [/^Programming with JavaScript\b/, '2022'],
+    [/^Version Control\b/, '2022'],
+    [/^Introduction to Mobile Development\b/, '2022'],
+    [/^The Unix Workbench\b.*\b(?:JHU|Johns Hopkins University)$/, '2019'],
+    [/^Introduction to Agile Development and Scrum — IBM$/, '2023'],
+    [/^Introduction to Cloud Computing — IBM$/, '2023'],
+    [/^AWS Bootcamp \(59 hrs\) — The Cloud Bootcamp$/, '2023'],
+    [/^Microsoft Azure Bootcamp \(50 hrs\) — The Cloud Bootcamp$/, '2023'],
+  ]
+  // About page: 'Name (YEAR)' strings. Home page: { year, title, org } objects.
+  const about = read('src/about-i18n.ts').match(/\n    certifications: \[([\s\S]*?)\n    \],/)?.[1] ?? ''
+  const aboutCerts = [...about.matchAll(/'([^'\n]+?) \((\d{4})\)'/g)].map((m) => ({ name: m[1], year: m[2] }))
+  const home = read('src/i18n.ts').match(/\n  certifications: \{([\s\S]*?)\n  \},/)?.[1] ?? ''
+  const homeCerts = [...home.matchAll(/year: '(\d{4})',\s*title: '([^'\n]+)',\s*org: '([^'\n]+)'/g)]
+    .map((m) => ({ name: `${m[2]} — ${m[3]}`, year: m[1] }))
+  for (const [page, certs] of [['about page', aboutCerts], ['home page', homeCerts]] as const) {
+    const wrong = certs.filter(({ name, year }) => CERT_RECORDS.find(([re]) => re.test(name))?.[1] !== year)
+    check(`${page}: every certificate matches Joe's record, year included${wrong.length ? ` (off record: ${wrong.map((c) => `${c.name} (${c.year})`).join('; ')})` : ''}`,
+      certs.length >= 10 && wrong.length === 0)
+  }
+}
 // Text notes carry every `avoid` phrase, voice notes only `voiceAvoid`; strip both.
 const stripAvoid = (text: string) => work.WORK_ITEMS.reduce((t: string, item: any) => {
   for (const note of [work.avoidNote(item), work.avoidNote(item, 'voice')]) if (note) t = t.split(note).join('')

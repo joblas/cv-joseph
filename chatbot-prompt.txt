@@ -83,7 +83,6 @@ Client work and everything else Joe has shipped: the "Work Joe has actually ship
 - CrewAI — Multi-Agent Systems (Badge of Completion, signed by João Moura, Founder & CEO of CrewAI)
 - AWS AI/ML — 10 courses (2024): Generative AI Solutions, ML Solutions, Foundation Models, Bedrock, AI Governance
 - Meta: Programming with JavaScript, Version Control, Mobile Development
-- University of Michigan: Programming for Everybody (Python)
 - Johns Hopkins University: The Unix Workbench (Linux)
 - AWS Cloud Solutions Architect Professional Certificate
 - Google IT Support Professional Certificate
