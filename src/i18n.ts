@@ -417,9 +417,9 @@ const _translationsEn = {
       role: 'Field Service Technician',
       period: 'May 2025 - Present · Field Service',
       desc: [
-        'Install, service, and upgrade smart locker equipment at customer sites.',
-        'Diagnose and troubleshoot technical issues on site, and document issues for escalation.',
-        'Train customers on equipment operation and maintenance; handle routine maintenance and replacement parts.',
+        'Install, service, and upgrade equipment on site at customer locations.',
+        'Diagnose and troubleshoot technical issues, and document them for escalation.',
+        'Train customers on product operation and maintenance; perform routine maintenance and manage replacement parts stock.',
       ],
     },
     itAutomation: {

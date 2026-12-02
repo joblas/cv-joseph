@@ -93,9 +93,9 @@ AI operations system Joe runs for his own business, with models pinned per job o
 - Built The Skate Workshop: React Native app for a skate coach of Olympians (push notifications; TestFlight beta only, development paused)
 
 ### Quadient (May 2025 - Present) — Field Service Technician
-- Install, service, and upgrade smart locker equipment at customer sites
-- Diagnose and troubleshoot technical issues on site, and document issues for escalation
-- Train customers on equipment operation and maintenance; handle routine maintenance and replacement parts
+- Install, service, and upgrade equipment on site at customer locations
+- Diagnose and troubleshoot technical issues, and document them for escalation
+- Train customers on product operation and maintenance; perform routine maintenance and manage replacement parts stock
 
 ### Independent & Contract Work (2019-2025) — IT, Automation & Cloud
 - IT, Linux, cloud, automation, and full-stack product work, including APIs, databases, and deployment tooling

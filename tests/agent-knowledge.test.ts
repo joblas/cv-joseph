@@ -343,7 +343,8 @@ for (const c of consumers) {
 // shipping systems, postage meters and folder inserters across a North County
 // territory. Joe said that was made up. Quadient's own posting for the role
 // (quadient.com/en-us/careers/jobs/field-service-technician-1-744000162324499)
-// describes installing, servicing and upgrading smart locker equipment.
+// supplies the duty wording used here. Joe hasn't said which equipment he
+// works on, so no surface names an equipment type.
 const QUADIENT_INVENTED = /postage|folder[- ]?inserters?|mailing (?:and|&|\/) ?(?:shipping|postage)|north county territory/i
 const BANNED: [RegExp, string][] = [
   [/twilio/i, 'Twilio (the Turnover Agent messages cleaners Telegram-first; no Twilio on the runtime path)'],
@@ -466,8 +467,10 @@ for (const rel of ['src/i18n.ts', 'index.html']) {
   check(`${rel}: no Quadient duties Joe never described${m ? ` (found "${m[0]}")` : ''}`, !m)
 }
 for (const rel of ['src/i18n.ts', 'src/about-i18n.ts', 'public/llms.txt', 'chatbot-prompt.txt']) {
-  check(`${rel}: the Quadient role reads as Quadient's posting describes it (smart locker equipment)`,
-    /Quadient[\s\S]{0,400}?smart locker/i.test(read(rel)))
+  const text = read(rel)
+  check(`${rel}: the Quadient role uses the duties from Quadient's posting`,
+    /Quadient[\s\S]{0,400}?install, service, and upgrade equipment/i.test(text))
+  check(`${rel}: the Quadient role names no equipment type Joe hasn't confirmed`, !/smart locker/i.test(text))
 }
 // --- (iii-b) Joe's 2026-10-02 decisions on contact and AV wording ---
 // Joe's own answers (2026-10-02): no phone number anywhere the bot speaks from
