@@ -92,7 +92,7 @@ AI operations system Joe runs for his own business, with models pinned per job o
 - Published the JTS Prompt Library: 33 prompts across ops, sales, content, coding, and research (free PDF at joestechsolutions.com/prompt-library)
 - Built The Skate Workshop: React Native app for a skate coach of Olympians (push notifications; TestFlight beta only, development paused)
 
-### Quadient (May 2025 - Present) — Field Service Technician
+### Quadient (May 2026 - Present) — Field Service Technician
 - Install, service, and upgrade equipment on site at customer locations
 - Diagnose and troubleshoot technical issues, and document them for escalation
 - Train customers on product operation and maintenance; perform routine maintenance and manage replacement parts stock

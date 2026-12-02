@@ -415,7 +415,7 @@ const _translationsEn = {
       company: 'Quadient',
       location: 'San Diego North County, CA',
       role: 'Field Service Technician',
-      period: 'May 2025 - Present · Field Service',
+      period: 'May 2026 - Present · Field Service',
       desc: [
         'Install, service, and upgrade equipment on site at customer locations.',
         'Diagnose and troubleshoot technical issues, and document them for escalation.',
